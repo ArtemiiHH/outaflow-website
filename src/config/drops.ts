@@ -13,9 +13,9 @@ export const sampleDrop: Drop = {
   startsAt: "2026-01-01T00:00:00Z",
   endsAt: "2027-01-01T00:00:00Z",
   productSlugs: [
-    "form-hoodie",
-    "everyday-tee",
-    "wide-leg-trouser",
-    "field-jacket",
+    "blue-jacket",
+    "blue-pants",
+    "black-jacket",
+    "black-pants",
   ],
 };

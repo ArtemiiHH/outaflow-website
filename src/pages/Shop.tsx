@@ -29,10 +29,6 @@ export default function Shop() {
       <Header />
       <main id="main">
         <section className="collection-banner">
-          <img
-            src="/images/landscape.jpg"
-            alt="Clouds moving across a mountain ridge"
-          />
           <div>
             <h1>First movement.</h1>
             <span>Made for your own direction.</span>
@@ -45,8 +41,7 @@ export default function Shop() {
           </div>
           {preview && (
             <p className="notice">
-              Development preview · Sample products and illustrative
-              photography. Purchases are disabled.
+              Development preview · Sample product details and pricing. Purchases are disabled.
             </p>
           )}
           {inventory.loading ? (

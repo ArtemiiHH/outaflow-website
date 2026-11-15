@@ -36,7 +36,7 @@ const server = await createServer({
               if (id.endsWith("/src/config/drops.ts"))
                 return code.replace(
                   "export const drops: Drop[] = [];",
-                  `export const drops: Drop[] = [{id:'test',title:'Test drop',startsAt:'2026-11-08T10:00:00Z',endsAt:'2026-11-08T12:00:00Z',productSlugs:['form-hoodie','everyday-tee']}];`,
+                  `export const drops: Drop[] = [{id:'test',title:'Test drop',startsAt:'2026-11-08T10:00:00Z',endsAt:'2026-11-08T12:00:00Z',productSlugs:['blue-jacket','blue-pants']}];`,
                 );
               if (id.endsWith("/src/config/catalog.ts"))
                 return code

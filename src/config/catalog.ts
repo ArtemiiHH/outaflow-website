@@ -25,16 +25,16 @@ const product = (
   currency: "EUR",
   images: [
     {
-      src: "/images/jacket-front.png",
-      alt: "Front view of the supplied blue patterned jacket, sample imagery",
+      src: `/images/${slug}-front.png`,
+      alt: `Front view of the ${color.toLowerCase()} ${name.toLowerCase()}`,
     },
     {
-      src: "/images/jacket-back.png",
-      alt: "Back view of the supplied blue patterned jacket, sample imagery",
+      src: `/images/${slug}-back.png`,
+      alt: `Back view of the ${color.toLowerCase()} ${name.toLowerCase()}`,
     },
   ],
   description:
-    "An everyday silhouette, with room to move. This is a sample product for storefront preview; final materials, fit and imagery will be confirmed before release.",
+    "An everyday silhouette, with room to move. This is a sample product for storefront preview; final materials and fit will be confirmed before release.",
   sections: [
     {
       title: "Product details",
@@ -61,8 +61,8 @@ const product = (
   sample: true,
 });
 export const catalog: Product[] = [
-  product("form-hoodie", "Form hoodie", "Washed black", 110),
-  product("everyday-tee", "Everyday tee", "Chalk", 45),
-  product("wide-leg-trouser", "Wide leg trouser", "Graphite", 95),
-  product("field-jacket", "Field jacket", "Black", 165),
+  product("blue-jacket", "Jacket", "Blue", 165),
+  product("blue-pants", "Pants", "Blue", 95),
+  product("black-jacket", "Jacket", "Black", 165),
+  product("black-pants", "Pants", "Black", 95),
 ];

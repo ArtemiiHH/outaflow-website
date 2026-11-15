@@ -50,11 +50,11 @@ for (const viewport of [
     await expect(page.locator("#header-cart")).not.toBeVisible();
     await expect(page.locator(".product-image-front").first()).toHaveAttribute(
       "src",
-      "/images/jacket-front.png",
+      "/images/blue-jacket-front.png",
     );
     await expect(page.locator(".product-image-back").first()).toHaveAttribute(
       "src",
-      "/images/jacket-back.png",
+      "/images/blue-jacket-back.png",
     );
     await expect(page.locator(".product-image-back").first()).toHaveCSS(
       "opacity",
@@ -74,7 +74,7 @@ for (const viewport of [
     });
     await page.locator(".product-card").first().click();
     await expect(
-      page.getByRole("heading", { name: "Form hoodie", exact: true }),
+      page.getByRole("heading", { name: "Jacket", exact: true }),
     ).toBeVisible();
     await page.getByRole("button", { name: "M", exact: true }).click();
     await expect(
@@ -84,11 +84,11 @@ for (const viewport of [
       page.getByRole("button", { name: "Preview only" }),
     ).toBeDisabled();
     await page
-      .getByRole("button", { name: "View Form hoodie image 2" })
+      .getByRole("button", { name: "View Jacket image 2" })
       .click();
     await expect(page.locator(".main-product-image img")).toHaveAttribute(
       "src",
-      "/images/jacket-back.png",
+      "/images/blue-jacket-back.png",
     );
     await page.getByText("Product details", { exact: true }).click();
     await expect(page.locator("details").first()).toHaveAttribute("open", "");
@@ -134,7 +134,7 @@ test("signup validates, reports failures and waits for confirmed persistence", a
   await expect(page.getByRole("status")).toContainText("You’re on the list");
 });
 test("inactive drop gates direct shop and product URLs", async ({ page }) => {
-  for (const route of ["/shop", "/products/form-hoodie"]) {
+  for (const route of ["/shop", "/products/blue-jacket"]) {
     await page.goto(`http://127.0.0.1:4173${route}`);
     await expect(
       page.getByRole("heading", { name: "OPENING SOON" }),
@@ -147,7 +147,7 @@ async function mockStock(page: any, cartError = false) {
     const body = route.request().postDataJSON();
     if (body.query.includes("mutation")) {
       expect(body.variables.input.lines[0].merchandiseId).toBe(
-        "gid://shopify/ProductVariant/form-hoodie-M",
+        "gid://shopify/ProductVariant/blue-jacket-M",
       );
       return route.fulfill({
         json: {
@@ -172,7 +172,7 @@ async function mockStock(page: any, cartError = false) {
         data: {
           nodes: body.variables.ids.map((id: string) => ({
             id,
-            availableForSale: id.includes("form-hoodie") && !id.endsWith("-XS"),
+            availableForSale: id.includes("blue-jacket") && !id.endsWith("-XS"),
             price: { amount: "123.00", currencyCode: "EUR" },
           })),
         },
@@ -207,7 +207,7 @@ test("checkout errors allow retry and drop expiry gates an open product", async 
 }) => {
   await page.clock.install({ time: new Date("2026-11-08T11:59:57Z") });
   await mockStock(page, true);
-  await page.goto("http://127.0.0.1:4175/products/form-hoodie");
+  await page.goto("http://127.0.0.1:4175/products/blue-jacket");
   await page.getByRole("button", { name: "M", exact: true }).click();
   await page.getByRole("button", { name: "Buy now" }).click();
   await expect(page.getByRole("alert")).toContainText("Stock changed");
