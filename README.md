@@ -37,7 +37,7 @@ Vite serves only the frontend; run `vercel dev` or use your provider's function 
 
 ## Assets
 
-Supplied logo: `reference/outaflow-logo.png`, copied intact. CSS lifts its gray background for blending while preserving the actual logo geometry. Layout references are not shipped as store artwork. The four catalog entries use the supplied blue and black jacket and pants images in `public/images`. Each piece shows its front view in the grid, its back view on hover or keyboard focus, and both views in the product gallery. Product details, prices and Shopify variant IDs remain sample configuration pending launch setup. Manrope is self-hosted under its included SIL OFL license.
+Supplied logo: `reference/outaflow-logo.png`, copied intact. CSS lifts its gray background for blending while preserving the actual logo geometry. Layout references are not shipped as store artwork. The four catalog entries use the supplied blue and black jacket and pants images in `public/images`. Each piece shows its front view in the grid, its back view on hover or keyboard focus, and both views in the product gallery. Product details, prices and Shopify variant IDs remain sample configuration pending launch setup. Montserrat is self-hosted under its included SIL OFL license.
 
 No real launch date, real catalog, private credentials or subscription provider settings were supplied. Those remain intentional configuration tasks.
 

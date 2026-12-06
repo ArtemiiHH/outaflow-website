@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { Store } from "./Store";
 import { drops, sampleDrop } from "./config/drops";
 import { activeDrop } from "./lib/schedule.mjs";
@@ -32,11 +32,6 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      {preview && (
-        <div className="preview-bar">
-          Development preview <Link to="/shop">Shop</Link>
-        </div>
-      )}
       {!drop ? (
         <Opening />
       ) : (

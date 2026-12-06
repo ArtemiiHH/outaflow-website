@@ -11,24 +11,24 @@ colors:
   action-hover: "#383f37"
 typography:
   display:
-    fontFamily: "Manrope, Arial, sans-serif"
+    fontFamily: "Montserrat, Arial, sans-serif"
     fontSize: "clamp(36px, 6.6vw, 86px)"
     fontWeight: 800
     lineHeight: 1.05
     letterSpacing: "-0.04em"
   title:
-    fontFamily: "Manrope, Arial, sans-serif"
+    fontFamily: "Montserrat, Arial, sans-serif"
     fontSize: "22px"
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "-0.03em"
   body:
-    fontFamily: "Manrope, Arial, sans-serif"
+    fontFamily: "Montserrat, Arial, sans-serif"
     fontSize: "12px"
     fontWeight: 400
     lineHeight: 1.9
   label:
-    fontFamily: "Manrope, Arial, sans-serif"
+    fontFamily: "Montserrat, Arial, sans-serif"
     fontSize: "11px"
     fontWeight: 600
     letterSpacing: "0.04em"
@@ -76,7 +76,7 @@ This records the implemented reference-led direction. CODEX-INSTRUCTIONS.md and 
 
 **Key Characteristics:**
 - Warm neutral paper and dark ink
-- Self-hosted Manrope with compact commerce labels
+- Self-hosted Montserrat with compact commerce labels
 - Flat, square controls and image-led layouts
 - Restrained motion with reduced-motion support
 
@@ -98,7 +98,7 @@ The opening surface additionally uses a pale grey-green background, desaturated 
 
 ## Typography
 
-Manrope is self-hosted as a variable font, with Arial and sans-serif fallbacks. Bold, tightly tracked headings sit above compact, often uppercase labels. Body descriptions remain quieter and more open.
+Montserrat is self-hosted as a variable font (Latin subset, WOFF2), with Arial and sans-serif fallbacks. Bold, tightly tracked headings sit above compact, often uppercase labels. Body descriptions remain quieter and more open.
 
 - **Display:** opening heading uses the frontmatter display role; mobile uses `clamp(30px, 8.7vw, 62px)`. The short desktop viewport override is (64px).
 - **Title:** product heading uses the title role, uppercase; mobile reduces it to (20px).
