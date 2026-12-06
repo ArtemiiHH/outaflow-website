@@ -7,7 +7,11 @@ export default function Signup({ minimal = false }: { minimal?: boolean }) {
     "idle" | "loading" | "success" | "error"
   >("idle");
   const [message, setMessage] = useState("");
-  const endpoint = import.meta.env.VITE_NEWSLETTER_ENDPOINT;
+  const endpoint = "/api/subscribe";
+  const domain = import.meta.env.VITE_SHOPIFY_STORE_DOMAIN;
+  const privacy =
+    import.meta.env.VITE_PRIVACY_POLICY_URL ||
+    (domain && `https://${domain}/policies/privacy-policy`);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === "loading") return;
@@ -16,26 +20,23 @@ export default function Signup({ minimal = false }: { minimal?: boolean }) {
       setMessage("Enter a valid email and agree to receive drop updates.");
       return;
     }
-    if (!endpoint) {
-      setStatus("error");
-      setMessage("Signups are not open yet. Please check back soon.");
-      return;
-    }
     setStatus("loading");
     setMessage("");
     try {
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), consent: true }),
+        body: JSON.stringify({
+          email: email.trim(),
+          consent: true,
+          website: new FormData(event.currentTarget).get("website"),
+        }),
         signal: AbortSignal.timeout(15000),
       });
       const result = await response.json();
       if (!response.ok || result.success !== true) throw new Error();
       setStatus("success");
-      setMessage(
-        "You’re on the list. We’ll be in touch when the drop is ready.",
-      );
+      setMessage("Thank you. Your signup request has been received.");
     } catch {
       setStatus("error");
       setMessage("We couldn’t save your signup. Please try again shortly.");
@@ -50,6 +51,13 @@ export default function Signup({ minimal = false }: { minimal?: boolean }) {
     );
   return (
     <form className="signup" onSubmit={submit} noValidate>
+      <input
+        name="website"
+        type="text"
+        hidden
+        tabIndex={-1}
+        autoComplete="off"
+      />
       <label htmlFor="email" className={minimal ? "sr-only" : undefined}>
         {minimal ? "Email address" : "Get the first word."}
       </label>
@@ -62,16 +70,13 @@ export default function Signup({ minimal = false }: { minimal?: boolean }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           aria-describedby="signup-message"
-          title={!endpoint ? "Email signup opens soon" : undefined}
           required
           disabled={status === "loading"}
         />
         <button
           type="submit"
-          disabled={status === "loading" || !endpoint}
-          aria-label={
-            endpoint ? "Sign up for drop updates" : "Email signup opens soon"
-          }
+          disabled={status === "loading"}
+          aria-label="Sign up for drop updates"
         >
           {status === "loading" ? "Sending…" : <ArrowUpRight size={23} />}
         </button>
@@ -87,12 +92,12 @@ export default function Signup({ minimal = false }: { minimal?: boolean }) {
           />
           <span>
             I agree to receive outaflow drop updates by email. Unsubscribe
-            anytime.
+            anytime. {privacy && <a href={privacy}>Privacy policy</a>}
           </span>
         </label>
       )}
       <p id="signup-message" className="form-message" role="status">
-        {message || (!minimal && !endpoint ? "Email signup opens soon." : "")}
+        {message}
       </p>
     </form>
   );

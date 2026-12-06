@@ -4,7 +4,7 @@ import { ArrowUpRight } from "@phosphor-icons/react";
 import { Store } from "../Store";
 import { catalog } from "../config/catalog";
 import { money } from "../lib/shopify";
-import useInventory from "../hooks/useInventory";
+import useInventory, { inventoryIds } from "../hooks/useInventory";
 import { Header, Footer } from "../components/Layout";
 export default function Shop() {
   const { drop, preview } = useContext(Store);
@@ -15,10 +15,8 @@ export default function Shop() {
   const shown = preview
     ? products
     : products.filter((p) =>
-        p.variants.some((v) =>
-          inventory.items.some(
-            (i) => i.id === v.merchandiseId && i.availableForSale,
-          ),
+        inventoryIds(p).some((id) =>
+          inventory.items.some((i) => i.id === id && i.availableForSale),
         ),
       );
   useEffect(() => {
@@ -41,7 +39,8 @@ export default function Shop() {
           </div>
           {preview && (
             <p className="notice">
-              Development preview · Sample product details and pricing. Purchases are disabled.
+              Development preview · Sample product details and pricing.
+              Purchases are disabled.
             </p>
           )}
           {inventory.loading ? (
@@ -65,7 +64,7 @@ export default function Shop() {
               {shown.map((p) => {
                 const live = inventory.items.find(
                   (i) =>
-                    p.variants.some((v) => v.merchandiseId === i.id) &&
+                    inventoryIds(p).some((id) => id === i.id) &&
                     i.availableForSale,
                 );
                 return (

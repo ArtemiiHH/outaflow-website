@@ -1054,3 +1054,11 @@ details p {
 .opening-minimal .opening-main {
   position: relative;
 }
+
+.shopify-controls select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  font: inherit;
+}
+.shopify-controls .shopify-buy__product { max-width: none; }
