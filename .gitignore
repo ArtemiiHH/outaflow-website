@@ -151,7 +151,3 @@ vite.config.ts.timestamp-*
 # Browser verification artifacts
 test-results/
 playwright-report/
-
-.dev.vars*
-!.dev.vars.example
-.wrangler/

@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import fs from "node:fs";
-const review = "test-results/review";
+const review = ".impeccable/review";
 fs.mkdirSync(review, { recursive: true });
 for (const viewport of [
   { width: 1440, height: 960 },
@@ -19,8 +19,8 @@ for (const viewport of [
       page.locator(".opening header, .opening footer, .opening .landscape"),
     ).toHaveCount(0);
     await expect(
-      page.getByRole("button", { name: "Sign up for drop updates" }),
-    ).toBeEnabled();
+      page.getByRole("button", { name: "Email signup opens soon" }),
+    ).toBeDisabled();
     await expect(
       page.getByRole("heading", { name: "OPENING SOON" }),
     ).toBeVisible();
@@ -74,7 +74,7 @@ for (const viewport of [
     });
     await page.locator(".product-card").first().click();
     await expect(
-      page.getByRole("heading", { name: "Jacket", exact: true, level: 1 }),
+      page.getByRole("heading", { name: "Jacket", exact: true }),
     ).toBeVisible();
     await page.getByRole("button", { name: "M", exact: true }).click();
     await expect(
@@ -115,24 +115,23 @@ test("signup validates, reports failures and waits for confirmed persistence", a
   await submit.click();
   await expect(page.getByRole("status")).toContainText("agree");
   await page.getByRole("checkbox").check();
-  await page.route("**/api/subscribe", (route) =>
+  await page.route("**/api/newsletter", (route) =>
     route.fulfill({ status: 502, json: { success: false } }),
   );
   await submit.click();
   await expect(page.getByRole("status")).toContainText("couldn’t save");
-  await page.unroute("**/api/subscribe");
-  await page.route("**/api/subscribe", async (route) => {
+  await page.unroute("**/api/newsletter");
+  await page.route("**/api/newsletter", async (route) => {
     expect(route.request().postDataJSON()).toEqual({
       email: "shopper@example.com",
       consent: true,
-      website: "",
     });
     await new Promise((r) => setTimeout(r, 150));
     await route.fulfill({ json: { success: true } });
   });
   await submit.click();
   await expect(submit).toBeDisabled();
-  await expect(page.getByRole("status")).toContainText("Your signup request has been received");
+  await expect(page.getByRole("status")).toContainText("You’re on the list");
 });
 test("inactive drop gates direct shop and product URLs", async ({ page }) => {
   for (const route of ["/shop", "/products/blue-jacket"]) {
@@ -219,13 +218,13 @@ test("checkout errors allow retry and drop expiry gates an open product", async 
   ).toBeVisible();
 });
 test("scheduled drop starts without refresh", async ({ page }) => {
-  await page.clock.install({ time: new Date("2026-11-08T09:59:00Z") });
+  await page.clock.install({ time: new Date("2026-11-08T09:59:58Z") });
   await mockStock(page);
   await page.goto("http://127.0.0.1:4175");
   await expect(
     page.getByRole("heading", { name: "OPENING SOON" }),
   ).toBeVisible();
-  await page.clock.fastForward(61000);
+  await page.clock.fastForward(3000);
   await expect(page.locator(".product-card")).toHaveCount(1);
 });
 

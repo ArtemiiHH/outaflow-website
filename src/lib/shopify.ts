@@ -3,11 +3,8 @@ export type LiveVariant = {
   availableForSale: boolean;
   price: { amount: string; currencyCode: string };
 };
-export const domain = import.meta.env.VITE_SHOPIFY_STORE_DOMAIN || "";
-export const token =
-  import.meta.env.VITE_SHOPIFY_STOREFRONT_ACCESS_TOKEN ||
-  import.meta.env.VITE_SHOPIFY_STOREFRONT_TOKEN ||
-  "";
+const domain = import.meta.env.VITE_SHOPIFY_STORE_DOMAIN || "";
+const token = import.meta.env.VITE_SHOPIFY_STOREFRONT_TOKEN || "";
 export const shopifyConfigured =
   /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/.test(domain) && !!token;
 async function request(
@@ -45,19 +42,11 @@ export async function getVariants(
 ): Promise<LiveVariant[]> {
   if (!ids.length) return [];
   const data = await request(
-    `query Variants($ids:[ID!]!){nodes(ids:$ids){... on ProductVariant{id availableForSale price{amount currencyCode}} ... on Product{id availableForSale priceRange{minVariantPrice{amount currencyCode}}}}}`,
+    `query Variants($ids:[ID!]!){nodes(ids:$ids){... on ProductVariant{id availableForSale price{amount currencyCode}}}}`,
     { ids },
     signal,
   );
-  return data.nodes
-    .filter(Boolean)
-    .map(
-      (
-        node: LiveVariant & {
-          priceRange?: { minVariantPrice: LiveVariant["price"] };
-        },
-      ) => ({ ...node, price: node.priceRange?.minVariantPrice ?? node.price }),
-    );
+  return data.nodes.filter(Boolean);
 }
 export async function createCheckout(id: string): Promise<string> {
   const data = await request(

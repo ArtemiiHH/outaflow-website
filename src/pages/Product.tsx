@@ -12,8 +12,6 @@ import {
 import useInventory from "../hooks/useInventory";
 import { Header, Footer } from "../components/Layout";
 import NotFound from "./NotFound";
-import ShopifyBuyButton from "../components/ShopifyBuyButton";
-import { shopifyProducts } from "../config/shopifyProducts";
 export default function ProductPage() {
   const { slug } = useParams();
   const { drop, preview } = useContext(Store);
@@ -24,10 +22,6 @@ export default function ProductPage() {
       (preview || !p.sample),
   );
   const inventory = useInventory(product ? [product] : []);
-  const [widgetPrice, setWidgetPrice] = useState<{
-    amount: string;
-    currencyCode: string;
-  }>();
   const [selected, setSelected] = useState("");
   const [imageIndex, setImageIndex] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -40,7 +34,6 @@ export default function ProductPage() {
   }, []);
   const [error, setError] = useState("");
   useEffect(() => {
-    setWidgetPrice(undefined);
     setSelected("");
     setImageIndex(0);
     setError("");
@@ -52,7 +45,7 @@ export default function ProductPage() {
   const p = product;
   const variant = p.variants.find((v) => v.size === selected);
   const live = inventory.items.find((v) => v.id === variant?.merchandiseId);
-  const price = widgetPrice ?? live?.price ?? inventory.items[0]?.price;
+  const price = live?.price ?? inventory.items[0]?.price;
   const ready =
     !preview &&
     !!live?.availableForSale &&
@@ -121,70 +114,51 @@ export default function ProductPage() {
             </div>
             <p className="color">{p.color}</p>
             <p className="description">{p.description}</p>
-            {!preview && shopifyProducts[p.slug] ? (
-              shopifyConfigured &&
-              inventory.items.some((i) => i.availableForSale) ? (
-                <ShopifyBuyButton
-                  key={p.slug}
-                  productId={shopifyProducts[p.slug]}
-                  onPrice={setWidgetPrice}
-                />
-              ) : (
-                <button disabled className="buy-button">
-                  {inventory.loading
-                    ? "Checking stock…"
-                    : "Currently unavailable"}
-                </button>
-              )
-            ) : (
-              <>
-                <fieldset disabled={busy || inventory.loading}>
-                  <legend>
-                    Size <span>{selected || "Select a size"}</span>
-                  </legend>
-                  <div className="sizes">
-                    {p.variants.map((v) => {
-                      const available =
-                        preview ||
-                        inventory.items.some(
-                          (i) => i.id === v.merchandiseId && i.availableForSale,
-                        );
-                      return (
-                        <button
-                          type="button"
-                          key={v.size}
-                          disabled={!available}
-                          onClick={() => {
-                            setSelected(v.size);
-                            setError("");
-                          }}
-                          aria-pressed={selected === v.size}
-                          className={selected === v.size ? "selected" : ""}
-                        >
-                          {v.size}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-                <button className="buy-button" disabled={!ready} onClick={buy}>
-                  {busy
-                    ? "Opening checkout…"
-                    : inventory.loading
-                      ? "Checking stock…"
-                      : preview
-                        ? "Preview only"
-                        : inventory.error
-                          ? "Stock unavailable"
-                          : !inventory.items.some((v) => v.availableForSale)
-                            ? "Currently unavailable"
-                            : !selected
-                              ? "Select a size"
-                              : "Buy now"}
-                  <ArrowUpRight size={20} />
-                </button>
-              </>
-            )}
+            <fieldset disabled={busy || inventory.loading}>
+              <legend>
+                Size <span>{selected || "Select a size"}</span>
+              </legend>
+              <div className="sizes">
+                {p.variants.map((v) => {
+                  const available =
+                    preview ||
+                    inventory.items.some(
+                      (i) => i.id === v.merchandiseId && i.availableForSale,
+                    );
+                  return (
+                    <button
+                      type="button"
+                      key={v.size}
+                      disabled={!available}
+                      onClick={() => {
+                        setSelected(v.size);
+                        setError("");
+                      }}
+                      aria-pressed={selected === v.size}
+                      className={selected === v.size ? "selected" : ""}
+                    >
+                      {v.size}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+            <button className="buy-button" disabled={!ready} onClick={buy}>
+              {busy
+                ? "Opening checkout…"
+                : inventory.loading
+                  ? "Checking stock…"
+                  : preview
+                    ? "Preview only"
+                    : inventory.error
+                      ? "Stock unavailable"
+                      : !inventory.items.some((v) => v.availableForSale)
+                        ? "Currently unavailable"
+                        : !selected
+                          ? "Select a size"
+                          : "Buy now"}
+              <ArrowUpRight size={20} />
+            </button>
             {preview ? (
               <p className="purchase-note">
                 Sample product. Shopify checkout is disabled in preview.
